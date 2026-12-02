@@ -1,0 +1,95 @@
+{
+  "app": {
+    "name": "Achievement 2026",
+    "version": "1.0.0"
+  },
+  "settings": {
+    "theme": "dark",
+    "githubSyncEnabled": true
+  },
+  "targets": [
+    {
+      "id": "t_mx64dfzg_glccs0xi3",
+      "title": "Video Recording",
+      "description": "",
+      "category": "Video",
+      "unit": "Units",
+      "total": 365,
+      "completed": 30,
+      "startDate": "2026-12-02",
+      "deadline": "2026-12-31",
+      "createdAt": "2026-12-02T12:46:09.964Z",
+      "updatedAt": "2026-12-02T12:46:09.964Z"
+    },
+    {
+      "id": "t_mx64ee4r_qad835190",
+      "title": "Video Editing",
+      "description": "",
+      "category": "Video",
+      "unit": "Units",
+      "total": 100,
+      "completed": 0,
+      "startDate": "2026-12-02",
+      "deadline": "2026-12-31",
+      "createdAt": "2026-12-02T12:46:54.219Z",
+      "updatedAt": "2026-12-02T12:46:54.219Z"
+    },
+    {
+      "id": "t_mx64f80z_kcjjbv9u2",
+      "title": "Upload Recording Class",
+      "description": "",
+      "category": "",
+      "unit": "Units",
+      "total": 50,
+      "completed": 0,
+      "startDate": "2026-12-01",
+      "deadline": "2026-12-31",
+      "createdAt": "2026-12-02T12:47:32.963Z",
+      "updatedAt": "2026-12-02T12:47:32.963Z"
+    },
+    {
+      "id": "t_mx64g47o_o9qkwnurn",
+      "title": "Listening Audio Book",
+      "description": "",
+      "category": "",
+      "unit": "Units",
+      "total": 30,
+      "completed": 0,
+      "startDate": "2026-12-01",
+      "deadline": "2026-12-31",
+      "createdAt": "2026-12-02T12:48:14.676Z",
+      "updatedAt": "2026-12-02T12:48:14.676Z"
+    },
+    {
+      "id": "t_mx64gxzy_v4p9gojuv",
+      "title": "Upload Youtube Video",
+      "description": "",
+      "category": "",
+      "unit": "Units",
+      "total": 50,
+      "completed": 7,
+      "startDate": "2026-12-31",
+      "deadline": "2026-12-31",
+      "createdAt": "2026-12-02T12:48:53.278Z",
+      "updatedAt": "2026-12-02T12:48:53.278Z"
+    },
+    {
+      "id": "t_mx64hq4z_mbtguesgq",
+      "title": "Crate Tools",
+      "description": "",
+      "category": "",
+      "unit": "Units",
+      "total": 50,
+      "completed": 0,
+      "startDate": "2026-12-01",
+      "deadline": "2026-12-31",
+      "createdAt": "2026-12-02T12:49:29.747Z",
+      "updatedAt": "2026-12-02T12:49:29.747Z"
+    }
+  ],
+  "metadata": {
+    "createdAt": "2026-12-02T12:46:09.964Z",
+    "updatedAt": "2026-12-02T12:53:00.590Z",
+    "lastSyncedAt": null
+  }
+}
