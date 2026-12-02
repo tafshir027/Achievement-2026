@@ -1,0 +1,2710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Achievement 2026</title>
+  <link rel="icon" type="image/x-icon" href="icon.png"> 
+    <style>
+        /* ---------- CSS Reset & Global ---------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        :root {
+            --bg: #f9fafb;
+            --surface: #ffffff;
+            --surface-secondary: #f3f4f6;
+            --border: #e5e7eb;
+            --text-primary: #111827;
+            --text-secondary: #6b7280;
+            --text-tertiary: #9ca3af;
+            --accent: #6366f1;
+            --accent-hover: #4f46e5;
+            --accent-light: #eef2ff;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 24px;
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            --sidebar-width: 260px;
+        }
+
+        body.dark {
+            --bg: #0f172a;
+            --surface: #1e293b;
+            --surface-secondary: #334155;
+            --border: #475569;
+            --text-primary: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --text-tertiary: #94a3b8;
+            --accent: #818cf8;
+            --accent-hover: #6366f1;
+            --accent-light: #1e1b4b;
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.3);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.5);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.5);
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text-primary);
+            transition: background 0.3s, color 0.3s;
+            line-height: 1.5;
+            min-height: 100vh;
+        }
+
+        /* ---------- Layout ---------- */
+        .app-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: var(--sidebar-width);
+            background: var(--surface);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            z-index: 100;
+            transition: transform 0.3s, width 0.3s;
+            overflow-y: auto;
+        }
+
+        .sidebar-header {
+            padding: 24px 20px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .sidebar-header h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent);
+            letter-spacing: -0.5px;
+        }
+
+        .sidebar-header p {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            margin-top: 2px;
+        }
+
+        .sidebar-nav {
+            flex: 1;
+            padding: 16px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            border-radius: var(--radius-md);
+            color: var(--text-secondary);
+            font-weight: 500;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.15s;
+            border: none;
+            background: transparent;
+            width: 100%;
+            text-align: left;
+        }
+
+        .nav-item:hover {
+            background: var(--surface-secondary);
+            color: var(--text-primary);
+        }
+
+        .nav-item.active {
+            background: var(--accent-light);
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .nav-item svg {
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+        }
+
+        .sidebar-footer {
+            padding: 16px 20px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .sync-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .sync-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--success);
+        }
+
+        .sync-dot.offline {
+            background: var(--danger);
+        }
+
+        .sync-dot.pending {
+            background: var(--warning);
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+
+        .theme-toggle {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 12px;
+            border-radius: var(--radius-md);
+            background: var(--surface-secondary);
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            border: none;
+            width: 100%;
+        }
+
+        .theme-toggle:hover {
+            background: var(--border);
+        }
+
+        .app-version {
+            font-size: 0.7rem;
+            color: var(--text-tertiary);
+            text-align: center;
+        }
+
+        .main-content {
+            flex: 1;
+            margin-left: var(--sidebar-width);
+            padding: 32px;
+            min-height: 100vh;
+            transition: margin-left 0.3s;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            position: fixed;
+            top: 16px;
+            left: 16px;
+            z-index: 200;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 10px;
+            cursor: pointer;
+            box-shadow: var(--shadow-md);
+        }
+
+        /* ---------- Pages ---------- */
+        .page {
+            display: none;
+            animation: fadeIn 0.25s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .page-header h2 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .page-header p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-top: 4px;
+        }
+
+        /* ---------- Buttons ---------- */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 20px;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            font-size: 0.9rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.15s;
+            white-space: nowrap;
+        }
+
+        .btn svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-hover);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-secondary {
+            background: var(--surface);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background: var(--surface-secondary);
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #dc2626;
+        }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--text-secondary);
+            padding: 6px 10px;
+        }
+
+        .btn-ghost:hover {
+            background: var(--surface-secondary);
+            color: var(--text-primary);
+        }
+
+        .btn-sm {
+            padding: 6px 12px;
+            font-size: 0.8rem;
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        /* ---------- Cards & Stats ---------- */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .stat-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            box-shadow: var(--shadow-sm);
+            transition: box-shadow 0.2s;
+        }
+
+        .stat-card:hover {
+            box-shadow: var(--shadow-md);
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            line-height: 1.2;
+            color: var(--text-primary);
+        }
+
+        .stat-value.accent {
+            color: var(--accent);
+        }
+
+        .stat-sub {
+            font-size: 0.8rem;
+            color: var(--text-tertiary);
+            margin-top: 4px;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 24px;
+        }
+
+        .card-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        /* ---------- Progress Bars ---------- */
+        .progress-bar-container {
+            width: 100%;
+            height: 10px;
+            background: var(--surface-secondary);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: var(--accent);
+            border-radius: 999px;
+            transition: width 0.4s ease;
+            min-width: 0;
+        }
+
+        .progress-bar-fill.success {
+            background: var(--success);
+        }
+
+        .progress-bar-fill.warning {
+            background: var(--warning);
+        }
+
+        /* ---------- Target Cards ---------- */
+        .targets-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 16px;
+        }
+
+        .target-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            transition: all 0.2s;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .target-card:hover {
+            border-color: var(--accent);
+            box-shadow: var(--shadow-md);
+        }
+
+        .target-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+        .target-title {
+            font-size: 1.05rem;
+            font-weight: 600;
+            word-break: break-word;
+        }
+
+        .target-category {
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--accent);
+            background: var(--accent-light);
+            padding: 2px 8px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        .target-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .target-meta strong {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .target-progress-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-bottom: 4px;
+        }
+
+        .target-actions {
+            display: flex;
+            gap: 6px;
+            justify-content: flex-end;
+            margin-top: 4px;
+            flex-wrap: wrap;
+        }
+
+        .quick-update {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+        }
+
+        .quick-update input {
+            width: 70px;
+            padding: 6px 8px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+            background: var(--surface-secondary);
+            color: var(--text-primary);
+            font-size: 0.85rem;
+            text-align: center;
+        }
+
+        .quick-update input:focus {
+            outline: 2px solid var(--accent);
+            border-color: transparent;
+        }
+
+        /* ---------- Forms & Modals ---------- */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(2px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s;
+            padding: 20px;
+        }
+
+        .modal-overlay.open {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .modal {
+            background: var(--surface);
+            border-radius: var(--radius-xl);
+            width: 100%;
+            max-width: 560px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-lg);
+            transform: translateY(10px);
+            transition: transform 0.2s;
+        }
+
+        .modal-overlay.open .modal {
+            transform: translateY(0);
+        }
+
+        .modal-header {
+            padding: 24px 28px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        .modal-body {
+            padding: 20px 28px 28px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 6px;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 10px 14px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border);
+            background: var(--surface-secondary);
+            color: var(--text-primary);
+            font-size: 0.95rem;
+            transition: border 0.15s, box-shadow 0.15s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+        }
+
+        .form-group textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 24px;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            cursor: pointer;
+        }
+
+        .checkbox-group input {
+            width: 16px;
+            height: 16px;
+            accent-color: var(--accent);
+        }
+
+        /* ---------- Notification / Toast ---------- */
+        .toast-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 2000;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-width: 360px;
+        }
+
+        .toast {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--accent);
+            border-radius: var(--radius-md);
+            padding: 14px 18px;
+            box-shadow: var(--shadow-lg);
+            font-size: 0.9rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            animation: slideIn 0.3s ease;
+            word-break: break-word;
+        }
+
+        .toast.success { border-left-color: var(--success); }
+        .toast.error { border-left-color: var(--danger); }
+        .toast.warning { border-left-color: var(--warning); }
+
+        .toast-close {
+            background: none;
+            border: none;
+            color: var(--text-tertiary);
+            cursor: pointer;
+            margin-left: auto;
+            font-size: 1.1rem;
+            line-height: 1;
+            padding: 0 0 0 8px;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        /* ---------- Empty State ---------- */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-secondary);
+        }
+
+        .empty-state svg {
+            width: 64px;
+            height: 64px;
+            margin-bottom: 16px;
+            color: var(--text-tertiary);
+            opacity: 0.6;
+        }
+
+        .empty-state h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .empty-state p {
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+
+        /* ---------- Filters & Search ---------- */
+        .filters-bar {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .search-input {
+            flex: 1;
+            min-width: 200px;
+            padding: 10px 14px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text-primary);
+            font-size: 0.9rem;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+        }
+
+        .filter-select {
+            padding: 10px 14px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text-primary);
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+
+        .filter-select:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        /* ---------- Analytics Charts ---------- */
+        .chart-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .donut-chart {
+            position: relative;
+            width: 160px;
+            height: 160px;
+        }
+
+        .donut-chart svg {
+            transform: rotate(-90deg);
+        }
+
+        .donut-center {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--accent);
+        }
+
+        .donut-center small {
+            font-size: 0.7rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+
+        .analytics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .bar-chart-item {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-bottom: 14px;
+        }
+
+        .bar-chart-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .bar-chart-label strong {
+            color: var(--text-primary);
+        }
+
+        /* ---------- Setup Wizard ---------- */
+        .wizard-overlay {
+            position: fixed;
+            inset: 0;
+            background: var(--bg);
+            z-index: 3000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .wizard-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-xl);
+            max-width: 600px;
+            width: 100%;
+            padding: 40px;
+            box-shadow: var(--shadow-lg);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .wizard-step {
+            display: none;
+            animation: fadeIn 0.3s;
+        }
+
+        .wizard-step.active {
+            display: block;
+        }
+
+        .wizard-step h2 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .wizard-step p {
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+            font-size: 0.95rem;
+        }
+
+        .wizard-actions {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: 28px;
+        }
+
+        .wizard-progress {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 28px;
+        }
+
+        .wizard-progress-dot {
+            flex: 1;
+            height: 4px;
+            border-radius: 999px;
+            background: var(--border);
+            transition: background 0.2s;
+        }
+
+        .wizard-progress-dot.active {
+            background: var(--accent);
+        }
+
+        /* ---------- Responsive ---------- */
+        @media (max-width: 1024px) {
+            .main-content {
+                padding: 24px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+                width: 280px;
+            }
+
+            .sidebar.open {
+                transform: translateX(0);
+            }
+
+            .main-content {
+                margin-left: 0;
+                padding: 16px;
+                padding-top: 70px;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .sidebar-overlay {
+                display: none;
+                position: fixed;
+                inset: 0;
+                background: rgba(0, 0, 0, 0.4);
+                z-index: 99;
+            }
+
+            .sidebar-overlay.open {
+                display: block;
+            }
+
+            .page-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .targets-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .wizard-card {
+                padding: 28px 20px;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .modal {
+                max-width: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .main-content {
+                padding: 12px;
+                padding-top: 64px;
+            }
+
+            .page-header h2 {
+                font-size: 1.4rem;
+            }
+
+            .stat-value {
+                font-size: 1.6rem;
+            }
+
+            .toast-container {
+                left: 12px;
+                right: 12px;
+                max-width: none;
+            }
+        }
+
+        /* ---------- Utility ---------- */
+        .hidden { display: none !important; }
+        .text-muted { color: var(--text-secondary); }
+        .text-center { text-align: center; }
+        .mt-2 { margin-top: 8px; }
+        .mt-4 { margin-top: 16px; }
+        .mb-4 { margin-bottom: 16px; }
+        .flex { display: flex; }
+        .items-center { align-items: center; }
+        .gap-2 { gap: 8px; }
+        .justify-between { justify-content: space-between; }
+        .w-full { width: 100%; }
+    </style>
+</head>
+<body>
+
+    <!-- ========== SETUP WIZARD OVERLAY ========== -->
+    <div id="wizardOverlay" class="wizard-overlay hidden">
+        <div class="wizard-card">
+            <div class="wizard-progress" id="wizardProgress">
+                <div class="wizard-progress-dot active"></div>
+                <div class="wizard-progress-dot"></div>
+                <div class="wizard-progress-dot"></div>
+                <div class="wizard-progress-dot"></div>
+                <div class="wizard-progress-dot"></div>
+            </div>
+
+            <!-- Step 1: Welcome -->
+            <div class="wizard-step active" data-step="0">
+                <h2>Welcome to Achievement 2026</h2>
+                <p>Your personal goal & achievement tracking dashboard. Define your targets, track progress, and visualize your success — all offline-first.</p>
+                <div class="wizard-actions">
+                    <span></span>
+                    <button class="btn btn-primary" onclick="Wizard.next()">Get Started</button>
+                </div>
+            </div>
+
+            <!-- Step 2: Storage -->
+            <div class="wizard-step" data-step="1">
+                <h2>Local Storage</h2>
+                <p>All your data is saved locally in your browser using IndexedDB. This means you can use the app fully offline — create, edit, and update targets without an internet connection.</p>
+                <div class="flex items-center gap-2 mt-4">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--success)" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                    <span style="font-size:0.9rem;color:var(--text-secondary);">Offline functionality enabled</span>
+                </div>
+                <div class="wizard-actions">
+                    <button class="btn btn-secondary" onclick="Wizard.prev()">Back</button>
+                    <button class="btn btn-primary" onclick="Wizard.next()">Continue</button>
+                </div>
+            </div>
+
+            <!-- Step 3: GitHub (Optional) -->
+            <div class="wizard-step" data-step="2">
+                <h2>GitHub Sync (Optional)</h2>
+                <p>You can optionally connect a private GitHub repository to back up and sync your data. This step can be skipped — you can configure it later in Settings.</p>
+                <div class="form-group">
+                    <label>GitHub Personal Access Token</label>
+                    <input type="password" id="wizardToken" placeholder="ghp_xxxxxxxxxxxx" autocomplete="off">
+                    <p style="font-size:0.75rem;color:var(--text-tertiary);margin-top:4px;">Use a fine-grained token with repository contents read/write access. Stored locally only if "Remember Token" is enabled.</p>
+                </div>
+                <div class="form-group">
+                    <label>GitHub Username</label>
+                    <input type="text" id="wizardUsername" placeholder="your-username">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Repository</label>
+                        <input type="text" id="wizardRepo" placeholder="achievement-2026">
+                    </div>
+                    <div class="form-group">
+                        <label>Branch</label>
+                        <input type="text" id="wizardBranch" placeholder="main" value="main">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Backup File Path</label>
+                    <input type="text" id="wizardFilePath" placeholder="data/achievement-2026.json" value="data/achievement-2026.json">
+                </div>
+                <label class="checkbox-group">
+                    <input type="checkbox" id="wizardRememberToken">
+                    <span>Remember token in this browser</span>
+                </label>
+                <p style="font-size:0.75rem;color:var(--text-tertiary);margin-top:8px;">Security note: A single-file frontend app cannot fully protect a token from someone with browser access. Only enable "Remember Token" on trusted devices.</p>
+                <div class="wizard-actions">
+                    <button class="btn btn-secondary" onclick="Wizard.prev()">Back</button>
+                    <div class="flex gap-2">
+                        <button class="btn btn-ghost" onclick="Wizard.skipGitHub()">Skip</button>
+                        <button class="btn btn-primary" onclick="Wizard.next()">Continue</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 4: Appearance -->
+            <div class="wizard-step" data-step="3">
+                <h2>Appearance</h2>
+                <p>Choose your preferred theme. Light mode is the default.</p>
+                <div class="flex gap-2" style="margin-bottom:16px;">
+                    <button class="btn btn-secondary" id="wizardLightBtn" onclick="Wizard.setTheme('light')" style="flex:1;border:2px solid var(--accent);">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+                        Light
+                    </button>
+                    <button class="btn btn-secondary" id="wizardDarkBtn" onclick="Wizard.setTheme('dark')" style="flex:1;">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                        Dark
+                    </button>
+                </div>
+                <div class="wizard-actions">
+                    <button class="btn btn-secondary" onclick="Wizard.prev()">Back</button>
+                    <button class="btn btn-primary" onclick="Wizard.next()">Continue</button>
+                </div>
+            </div>
+
+            <!-- Step 5: Finish -->
+            <div class="wizard-step" data-step="4">
+                <h2>You're All Set!</h2>
+                <p>Your Achievement 2026 dashboard is ready. Start creating targets and tracking your progress.</p>
+                <div class="wizard-actions">
+                    <span></span>
+                    <button class="btn btn-primary" onclick="Wizard.finish()">Go to Dashboard</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== SIDEBAR ========== -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h1>Achievement 2026</h1>
+            <p>Goal Tracker</p>
+        </div>
+        <nav class="sidebar-nav">
+            <button class="nav-item active" data-page="dashboard">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
+                Dashboard
+            </button>
+            <button class="nav-item" data-page="targets">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+                My Targets
+            </button>
+            <button class="nav-item" data-page="analytics">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+                Analytics
+            </button>
+            <button class="nav-item" data-page="settings">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                Settings
+            </button>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="sync-status">
+                <span class="sync-dot" id="syncDot"></span>
+                <span id="syncLabel">Local only</span>
+            </div>
+            <button class="theme-toggle" onclick="Theme.toggle()">
+                <span>Toggle Theme</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            </button>
+            <div class="app-version">Achievement 2026 v1.0.0</div>
+        </div>
+    </aside>
+
+    <!-- ========== MAIN CONTENT ========== -->
+    <main class="main-content">
+        <!-- Dashboard Page -->
+        <section class="page active" id="page-dashboard">
+            <div class="page-header">
+                <div>
+                    <h2>Dashboard</h2>
+                    <p>Overview of your 2026 targets and progress</p>
+                </div>
+                <button class="btn btn-primary" onclick="Targets.openCreateModal()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    New Target
+                </button>
+            </div>
+
+            <div class="stats-grid" id="dashboardStats"></div>
+
+            <div class="card">
+                <div class="card-title">Overall Progress</div>
+                <div id="overallProgressSection"></div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Target Progress Visualization</div>
+                <div id="targetProgressVisualization"></div>
+            </div>
+        </section>
+
+        <!-- Targets Page -->
+        <section class="page" id="page-targets">
+            <div class="page-header">
+                <div>
+                    <h2>My Targets</h2>
+                    <p>Manage and track all your goals</p>
+                </div>
+                <button class="btn btn-primary" onclick="Targets.openCreateModal()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    New Target
+                </button>
+            </div>
+
+            <div class="filters-bar">
+                <input type="text" class="search-input" id="searchInput" placeholder="Search targets..." oninput="Targets.renderList()">
+                <select class="filter-select" id="filterSelect" onchange="Targets.renderList()">
+                    <option value="all">All Targets</option>
+                    <option value="completed">Completed</option>
+                    <option value="in-progress">In Progress</option>
+                    <option value="not-started">Not Started</option>
+                </select>
+                <select class="filter-select" id="sortSelect" onchange="Targets.renderList()">
+                    <option value="recent">Recently Created</option>
+                    <option value="oldest">Oldest First</option>
+                    <option value="highest">Highest Progress</option>
+                    <option value="lowest">Lowest Progress</option>
+                    <option value="deadline">Deadline</option>
+                    <option value="alpha">Alphabetical</option>
+                </select>
+            </div>
+
+            <div id="targetsListContainer"></div>
+        </section>
+
+        <!-- Analytics Page -->
+        <section class="page" id="page-analytics">
+            <div class="page-header">
+                <div>
+                    <h2>Analytics</h2>
+                    <p>Deep dive into your achievement data</p>
+                </div>
+            </div>
+            <div id="analyticsContent"></div>
+        </section>
+
+        <!-- Settings Page -->
+        <section class="page" id="page-settings">
+            <div class="page-header">
+                <div>
+                    <h2>Settings</h2>
+                    <p>Configure your application</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Appearance</div>
+                <div class="flex gap-2" style="flex-wrap:wrap;">
+                    <button class="btn btn-secondary" id="settingsLightBtn" onclick="Theme.set('light')">Light Mode</button>
+                    <button class="btn btn-secondary" id="settingsDarkBtn" onclick="Theme.set('dark')">Dark Mode</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">GitHub Settings</div>
+                <div id="githubSettingsSection"></div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Data Management</div>
+                <div class="flex gap-2" style="flex-wrap:wrap;">
+                    <button class="btn btn-secondary" onclick="Data.exportJSON()">Export All Data as JSON</button>
+                    <button class="btn btn-secondary" onclick="Data.importJSON()">Import Data from JSON</button>
+                    <button class="btn btn-secondary" onclick="Data.downloadBackup()">Download Backup</button>
+                    <button class="btn btn-secondary" onclick="Data.restoreBackup()">Restore Backup</button>
+                    <button class="btn btn-danger" onclick="Data.clearLocal()">Clear Local Data</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Application Information</div>
+                <p style="font-size:0.9rem;color:var(--text-secondary);line-height:1.8;">
+                    <strong>Application:</strong> Achievement 2026<br>
+                    <strong>Version:</strong> 1.0.0<br>
+                    <strong>Storage:</strong> IndexedDB (local browser)<br>
+                    <strong>About:</strong> A lightweight, offline-first personal goal tracker built as a single HTML file.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Reset & Data Management</div>
+                <div class="flex gap-2" style="flex-wrap:wrap;">
+                    <button class="btn btn-secondary" onclick="Reset.resetAllTargets()">Reset All Targets</button>
+                    <button class="btn btn-secondary" onclick="Reset.resetApplication()">Reset Application</button>
+                    <button class="btn btn-danger" onclick="Reset.clearLocalStorage()">Clear Local Storage</button>
+                </div>
+                <p style="font-size:0.8rem;color:var(--text-tertiary);margin-top:12px;">Resetting local data does not delete GitHub backup data.</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- ========== MODALS ========== -->
+    <div class="modal-overlay" id="targetModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="targetModalTitle">New Target</h3>
+                <button class="btn-ghost" onclick="Targets.closeModal()" style="font-size:1.2rem;">✕</button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="targetEditId">
+                <div class="form-group">
+                    <label>Target Title *</label>
+                    <input type="text" id="targetTitle" placeholder="e.g. Book Reading" maxlength="100">
+                </div>
+                <div class="form-group">
+                    <label>Description (Optional)</label>
+                    <textarea id="targetDescription" placeholder="Describe your target..." maxlength="500"></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Category (Optional)</label>
+                        <input type="text" id="targetCategory" placeholder="e.g. Learning" maxlength="50">
+                    </div>
+                    <div class="form-group">
+                        <label>Unit (Optional)</label>
+                        <input type="text" id="targetUnit" placeholder="e.g. Books, Hours" maxlength="30">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Total Target Quantity *</label>
+                        <input type="number" id="targetTotal" min="1" step="1" value="1">
+                    </div>
+                    <div class="form-group">
+                        <label>Completed Quantity</label>
+                        <input type="number" id="targetCompleted" min="0" step="1" value="0">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Start Date (Optional)</label>
+                        <input type="date" id="targetStartDate">
+                    </div>
+                    <div class="form-group">
+                        <label>Deadline (Optional)</label>
+                        <input type="date" id="targetDeadline">
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button class="btn btn-secondary" onclick="Targets.closeModal()">Cancel</button>
+                    <button class="btn btn-primary" onclick="Targets.save()">Save Target</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Target Details Modal -->
+    <div class="modal-overlay" id="detailsModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Target Details</h3>
+                <button class="btn-ghost" onclick="Targets.closeDetailsModal()" style="font-size:1.2rem;">✕</button>
+            </div>
+            <div class="modal-body" id="detailsModalBody"></div>
+        </div>
+    </div>
+
+    <!-- ========== TOAST CONTAINER ========== -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Hidden file input for import -->
+    <input type="file" id="importFileInput" accept=".json" style="display:none;">
+
+    <script>
+        // ============================================================
+        //  ACHIEVEMENT 2026 — Single File Application
+        //  All logic: Storage, Targets, Dashboard, Analytics, GitHub,
+        //  Setup Wizard, Theme, Data Management, Validation
+        // ============================================================
+
+        'use strict';
+
+        // ---------- IndexedDB Helper ----------
+        const DB_NAME = 'Achievement2026DB';
+        const DB_VERSION = 1;
+        const STORE_TARGETS = 'targets';
+        const STORE_SETTINGS = 'settings';
+
+        let db = null;
+
+        function openDB() {
+            return new Promise((resolve, reject) => {
+                if (db) { resolve(db); return; }
+                const request = indexedDB.open(DB_NAME, DB_VERSION);
+                request.onupgradeneeded = (e) => {
+                    const database = e.target.result;
+                    if (!database.objectStoreNames.contains(STORE_TARGETS)) {
+                        database.createObjectStore(STORE_TARGETS, { keyPath: 'id' });
+                    }
+                    if (!database.objectStoreNames.contains(STORE_SETTINGS)) {
+                        database.createObjectStore(STORE_SETTINGS, { keyPath: 'key' });
+                    }
+                };
+                request.onsuccess = (e) => {
+                    db = e.target.result;
+                    resolve(db);
+                };
+                request.onerror = (e) => {
+                    console.error('IndexedDB error:', e.target.error);
+                    reject(e.target.error);
+                };
+            });
+        }
+
+        async function dbGetAllTargets() {
+            const database = await openDB();
+            return new Promise((resolve, reject) => {
+                const tx = database.transaction(STORE_TARGETS, 'readonly');
+                const store = tx.objectStore(STORE_TARGETS);
+                const request = store.getAll();
+                request.onsuccess = () => resolve(request.result || []);
+                request.onerror = () => reject(request.error);
+            });
+        }
+
+        async function dbGetTarget(id) {
+            const database = await openDB();
+            return new Promise((resolve, reject) => {
+                const tx = database.transaction(STORE_TARGETS, 'readonly');
+                const store = tx.objectStore(STORE_TARGETS);
+                const request = store.get(id);
+                request.onsuccess = () => resolve(request.result);
+                request.onerror = () => reject(request.error);
+            });
+        }
+
+        async function dbPutTarget(target) {
+            const database = await openDB();
+            return new Promise((resolve, reject) => {
+                const tx = database.transaction(STORE_TARGETS, 'readwrite');
+                const store = tx.objectStore(STORE_TARGETS);
+                const request = store.put(target);
+                request.onsuccess = () => resolve(target);
+                request.onerror = () => reject(request.error);
+            });
+        }
+
+        async function dbDeleteTarget(id) {
+            const database = await openDB();
+            return new Promise((resolve, reject) => {
+                const tx = database.transaction(STORE_TARGETS, 'readwrite');
+                const store = tx.objectStore(STORE_TARGETS);
+                const request = store.delete(id);
+                request.onsuccess = () => resolve();
+                request.onerror = () => reject(request.error);
+            });
+        }
+
+        async function dbClearTargets() {
+            const database = await openDB();
+            return new Promise((resolve, reject) => {
+                const tx = database.transaction(STORE_TARGETS, 'readwrite');
+                const store = tx.objectStore(STORE_TARGETS);
+                const request = store.clear();
+                request.onsuccess = () => resolve();
+                request.onerror = () => reject(request.error);
+            });
+        }
+
+        async function dbGetSetting(key) {
+            const database = await openDB();
+            return new Promise((resolve, reject) => {
+                const tx = database.transaction(STORE_SETTINGS, 'readonly');
+                const store = tx.objectStore(STORE_SETTINGS);
+                const request = store.get(key);
+                request.onsuccess = () => resolve(request.result ? request.result.value : undefined);
+                request.onerror = () => reject(request.error);
+            });
+        }
+
+        async function dbSetSetting(key, value) {
+            const database = await openDB();
+            return new Promise((resolve, reject) => {
+                const tx = database.transaction(STORE_SETTINGS, 'readwrite');
+                const store = tx.objectStore(STORE_SETTINGS);
+                const request = store.put({ key, value });
+                request.onsuccess = () => resolve();
+                request.onerror = () => reject(request.error);
+            });
+        }
+
+        async function dbDeleteSetting(key) {
+            const database = await openDB();
+            return new Promise((resolve, reject) => {
+                const tx = database.transaction(STORE_SETTINGS, 'readwrite');
+                const store = tx.objectStore(STORE_SETTINGS);
+                const request = store.delete(key);
+                request.onsuccess = () => resolve();
+                request.onerror = () => reject(request.error);
+            });
+        }
+
+        async function dbClearAllSettings() {
+            const database = await openDB();
+            return new Promise((resolve, reject) => {
+                const tx = database.transaction(STORE_SETTINGS, 'readwrite');
+                const store = tx.objectStore(STORE_SETTINGS);
+                const request = store.clear();
+                request.onsuccess = () => resolve();
+                request.onerror = () => reject(request.error);
+            });
+        }
+
+        // ---------- State ----------
+        const State = {
+            targets: [],
+            settings: {
+                theme: 'light',
+                setupComplete: false,
+                github: {
+                    token: '',
+                    username: '',
+                    repo: '',
+                    branch: 'main',
+                    filePath: 'data/achievement-2026.json',
+                    rememberToken: false,
+                    enabled: false,
+                    autoSync: false,
+                    lastSyncedAt: null,
+                    lastSha: null,
+                }
+            },
+            syncing: false,
+            pendingSync: false,
+            lastSavedAt: null,
+        };
+
+        // ---------- Utility Functions ----------
+        function generateId() {
+            return 't_' + Date.now().toString(36) + '_' + Math.random().toString(36).substr(2, 9);
+        }
+
+        function formatDate(dateStr) {
+            if (!dateStr) return '—';
+            try {
+                const d = new Date(dateStr + 'T00:00:00');
+                if (isNaN(d.getTime())) return dateStr;
+                return d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+            } catch { return dateStr; }
+        }
+
+        function formatDateTime(isoStr) {
+            if (!isoStr) return 'Never';
+            try {
+                const d = new Date(isoStr);
+                if (isNaN(d.getTime())) return 'Never';
+                return d.toLocaleString('en-US', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+            } catch { return 'Never'; }
+        }
+
+        function escapeHtml(str) {
+            if (str === null || str === undefined) return '';
+            return String(str).replace(/[&<>"]/g, function (m) {
+                if (m === '&') return '&amp;';
+                if (m === '<') return '&lt;';
+                if (m === '>') return '&gt;';
+                if (m === '"') return '&quot;';
+                return m;
+            });
+        }
+
+        function showToast(message, type = 'info', duration = 4000) {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = 'toast ' + type;
+            toast.innerHTML = `<span style="flex:1;">${escapeHtml(message)}</span>
+                <button class="toast-close" aria-label="Dismiss">✕</button>`;
+            container.appendChild(toast);
+            toast.querySelector('.toast-close').onclick = () => toast.remove();
+            setTimeout(() => { if (toast.parentNode) toast.remove(); }, duration);
+        }
+
+        function confirmDialog(message, onConfirm) {
+            if (window.confirm(message)) {
+                onConfirm();
+            }
+        }
+
+        // ---------- Theme ----------
+        const Theme = {
+            init() {
+                const saved = State.settings.theme || 'light';
+                this.set(saved, false);
+            },
+            set(theme, save = true) {
+                State.settings.theme = theme;
+                document.body.classList.toggle('dark', theme === 'dark');
+                if (save) {
+                    dbSetSetting('theme', theme);
+                }
+                this.updateButtons();
+            },
+            toggle() {
+                const next = State.settings.theme === 'light' ? 'dark' : 'light';
+                this.set(next);
+            },
+            updateButtons() {
+                const isDark = State.settings.theme === 'dark';
+                const lightBtn = document.getElementById('settingsLightBtn');
+                const darkBtn = document.getElementById('settingsDarkBtn');
+                if (lightBtn) {
+                    lightBtn.style.border = isDark ? '1px solid var(--border)' : '2px solid var(--accent)';
+                }
+                if (darkBtn) {
+                    darkBtn.style.border = isDark ? '2px solid var(--accent)' : '1px solid var(--border)';
+                }
+                const wLight = document.getElementById('wizardLightBtn');
+                const wDark = document.getElementById('wizardDarkBtn');
+                if (wLight) wLight.style.border = isDark ? '1px solid var(--border)' : '2px solid var(--accent)';
+                if (wDark) wDark.style.border = isDark ? '2px solid var(--accent)' : '1px solid var(--border)';
+            }
+        };
+
+        // ---------- Navigation ----------
+        const Navigation = {
+            init() {
+                document.querySelectorAll('.nav-item').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const page = btn.dataset.page;
+                        this.go(page);
+                    });
+                });
+                document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+                    document.getElementById('sidebar').classList.toggle('open');
+                    document.getElementById('sidebarOverlay').classList.toggle('open');
+                });
+                document.getElementById('sidebarOverlay').addEventListener('click', () => {
+                    document.getElementById('sidebar').classList.remove('open');
+                    document.getElementById('sidebarOverlay').classList.remove('open');
+                });
+            },
+            go(page) {
+                document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+                document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+                const pageEl = document.getElementById('page-' + page);
+                if (pageEl) pageEl.classList.add('active');
+                const navBtn = document.querySelector(`.nav-item[data-page="${page}"]`);
+                if (navBtn) navBtn.classList.add('active');
+                // Close mobile sidebar
+                document.getElementById('sidebar').classList.remove('open');
+                document.getElementById('sidebarOverlay').classList.remove('open');
+                // Refresh page content
+                if (page === 'dashboard') Dashboard.render();
+                if (page === 'targets') Targets.renderList();
+                if (page === 'analytics') Analytics.render();
+                if (page === 'settings') Settings.render();
+            }
+        };
+
+        // ---------- Targets Module ----------
+        const Targets = {
+            editingId: null,
+
+            async loadAll() {
+                State.targets = await dbGetAllTargets();
+                return State.targets;
+            },
+
+            openCreateModal() {
+                this.editingId = null;
+                document.getElementById('targetModalTitle').textContent = 'New Target';
+                document.getElementById('targetEditId').value = '';
+                document.getElementById('targetTitle').value = '';
+                document.getElementById('targetDescription').value = '';
+                document.getElementById('targetCategory').value = '';
+                document.getElementById('targetUnit').value = '';
+                document.getElementById('targetTotal').value = 1;
+                document.getElementById('targetCompleted').value = 0;
+                document.getElementById('targetStartDate').value = '';
+                document.getElementById('targetDeadline').value = '';
+                document.getElementById('targetModal').classList.add('open');
+                setTimeout(() => document.getElementById('targetTitle').focus(), 100);
+            },
+
+            openEditModal(id) {
+                const target = State.targets.find(t => t.id === id);
+                if (!target) { showToast('Target not found', 'error'); return; }
+                this.editingId = id;
+                document.getElementById('targetModalTitle').textContent = 'Edit Target';
+                document.getElementById('targetEditId').value = id;
+                document.getElementById('targetTitle').value = target.title || '';
+                document.getElementById('targetDescription').value = target.description || '';
+                document.getElementById('targetCategory').value = target.category || '';
+                document.getElementById('targetUnit').value = target.unit || '';
+                document.getElementById('targetTotal').value = target.total || 1;
+                document.getElementById('targetCompleted').value = target.completed || 0;
+                document.getElementById('targetStartDate').value = target.startDate || '';
+                document.getElementById('targetDeadline').value = target.deadline || '';
+                document.getElementById('targetModal').classList.add('open');
+                setTimeout(() => document.getElementById('targetTitle').focus(), 100);
+            },
+
+            closeModal() {
+                document.getElementById('targetModal').classList.remove('open');
+                this.editingId = null;
+            },
+
+            async save() {
+                // Validation
+                const title = document.getElementById('targetTitle').value.trim();
+                const description = document.getElementById('targetDescription').value.trim();
+                const category = document.getElementById('targetCategory').value.trim();
+                const unit = document.getElementById('targetUnit').value.trim();
+                const totalRaw = document.getElementById('targetTotal').value;
+                const completedRaw = document.getElementById('targetCompleted').value;
+                const startDate = document.getElementById('targetStartDate').value;
+                const deadline = document.getElementById('targetDeadline').value;
+
+                if (!title) { showToast('Target title is required.', 'error'); return; }
+                const total = parseInt(totalRaw, 10);
+                const completed = parseInt(completedRaw, 10);
+
+                if (isNaN(total) || total < 1) { showToast('Total target quantity must be at least 1.', 'error'); return; }
+                if (isNaN(completed) || completed < 0) { showToast('Completed quantity cannot be negative.', 'error'); return; }
+                if (completed > total) { showToast('Completed quantity cannot exceed total quantity.', 'error'); return; }
+
+                // Validate dates
+                if (startDate && deadline && startDate > deadline) {
+                    showToast('Start date cannot be after deadline.', 'error'); return;
+                }
+
+                const now = new Date().toISOString();
+
+                if (this.editingId) {
+                    // Edit
+                    const existing = State.targets.find(t => t.id === this.editingId);
+                    if (!existing) { showToast('Target not found.', 'error'); return; }
+                    const updated = {
+                        ...existing,
+                        title,
+                        description,
+                        category,
+                        unit: unit || 'Units',
+                        total,
+                        completed,
+                        startDate,
+                        deadline,
+                        updatedAt: now,
+                    };
+                    await dbPutTarget(updated);
+                    const idx = State.targets.findIndex(t => t.id === this.editingId);
+                    if (idx !== -1) State.targets[idx] = updated;
+                    showToast('Target updated successfully.', 'success');
+                } else {
+                    // Create
+                    const newTarget = {
+                        id: generateId(),
+                        title,
+                        description,
+                        category,
+                        unit: unit || 'Units',
+                        total,
+                        completed,
+                        startDate,
+                        deadline,
+                        createdAt: now,
+                        updatedAt: now,
+                    };
+                    await dbPutTarget(newTarget);
+                    State.targets.push(newTarget);
+                    showToast('Target created successfully.', 'success');
+                }
+
+                this.closeModal();
+                await this.refresh();
+                State.pendingSync = true;
+                updateSyncStatus();
+            },
+
+            async delete(id) {
+                confirmDialog('Are you sure you want to delete this target? This action cannot be undone.', async () => {
+                    await dbDeleteTarget(id);
+                    State.targets = State.targets.filter(t => t.id !== id);
+                    showToast('Target deleted.', 'success');
+                    await this.refresh();
+                    State.pendingSync = true;
+                    updateSyncStatus();
+                });
+            },
+
+            async quickUpdate(id, newCompleted) {
+                const target = State.targets.find(t => t.id === id);
+                if (!target) { showToast('Target not found.', 'error'); return; }
+                const val = parseInt(newCompleted, 10);
+                if (isNaN(val) || val < 0) { showToast('Invalid quantity.', 'error'); return; }
+                if (val > target.total) { showToast('Completed cannot exceed total.', 'error'); return; }
+
+                const updated = {
+                    ...target,
+                    completed: val,
+                    updatedAt: new Date().toISOString(),
+                };
+                await dbPutTarget(updated);
+                const idx = State.targets.findIndex(t => t.id === id);
+                if (idx !== -1) State.targets[idx] = updated;
+                showToast('Progress updated.', 'success');
+                await this.refresh();
+                State.pendingSync = true;
+                updateSyncStatus();
+            },
+
+            async increment(id, delta) {
+                const target = State.targets.find(t => t.id === id);
+                if (!target) return;
+                let newVal = target.completed + delta;
+                if (newVal < 0) newVal = 0;
+                if (newVal > target.total) newVal = target.total;
+                await this.quickUpdate(id, newVal);
+            },
+
+            async showDetails(id) {
+                const target = State.targets.find(t => t.id === id);
+                if (!target) return;
+                const pct = target.total > 0 ? (target.completed / target.total * 100) : 0;
+                const remaining = target.total - target.completed;
+                const body = document.getElementById('detailsModalBody');
+                body.innerHTML = `
+                    <div style="display:flex;flex-direction:column;gap:16px;">
+                        <div>
+                            <div style="font-size:1.3rem;font-weight:700;">${escapeHtml(target.title)}</div>
+                            ${target.category ? `<span style="display:inline-block;margin-top:6px;font-size:0.75rem;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:var(--accent);background:var(--accent-light);padding:2px 10px;border-radius:999px;">${escapeHtml(target.category)}</span>` : ''}
+                        </div>
+                        ${target.description ? `<p style="color:var(--text-secondary);font-size:0.9rem;">${escapeHtml(target.description)}</p>` : ''}
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                            <div><div style="font-size:0.75rem;color:var(--text-secondary);font-weight:600;text-transform:uppercase;">Total</div><div style="font-size:1.1rem;font-weight:700;">${target.total} ${escapeHtml(target.unit || '')}</div></div>
+                            <div><div style="font-size:0.75rem;color:var(--text-secondary);font-weight:600;text-transform:uppercase;">Completed</div><div style="font-size:1.1rem;font-weight:700;color:var(--accent);">${target.completed} ${escapeHtml(target.unit || '')}</div></div>
+                            <div><div style="font-size:0.75rem;color:var(--text-secondary);font-weight:600;text-transform:uppercase;">Remaining</div><div style="font-size:1.1rem;font-weight:700;">${remaining} ${escapeHtml(target.unit || '')}</div></div>
+                            <div><div style="font-size:0.75rem;color:var(--text-secondary);font-weight:600;text-transform:uppercase;">Progress</div><div style="font-size:1.1rem;font-weight:700;">${pct.toFixed(1)}%</div></div>
+                        </div>
+                        <div class="progress-bar-container"><div class="progress-bar-fill ${pct >= 100 ? 'success' : ''}" style="width:${Math.min(pct, 100)}%;"></div></div>
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:0.85rem;color:var(--text-secondary);">
+                            <div>Start: ${formatDate(target.startDate)}</div>
+                            <div>Deadline: ${formatDate(target.deadline)}</div>
+                            <div>Created: ${formatDate(target.createdAt)}</div>
+                            <div>Updated: ${formatDate(target.updatedAt)}</div>
+                        </div>
+                    </div>
+                `;
+                document.getElementById('detailsModal').classList.add('open');
+            },
+
+            closeDetailsModal() {
+                document.getElementById('detailsModal').classList.remove('open');
+            },
+
+            async refresh() {
+                await this.loadAll();
+                Dashboard.render();
+                this.renderList();
+                Analytics.render();
+            },
+
+            renderList() {
+                const container = document.getElementById('targetsListContainer');
+                if (!container) return;
+
+                let filtered = [...State.targets];
+
+                // Search
+                const search = (document.getElementById('searchInput')?.value || '').toLowerCase().trim();
+                if (search) {
+                    filtered = filtered.filter(t =>
+                        t.title.toLowerCase().includes(search) ||
+                        (t.description || '').toLowerCase().includes(search) ||
+                        (t.category || '').toLowerCase().includes(search)
+                    );
+                }
+
+                // Filter
+                const filter = document.getElementById('filterSelect')?.value || 'all';
+                if (filter !== 'all') {
+                    filtered = filtered.filter(t => {
+                        const pct = t.total > 0 ? (t.completed / t.total) : 0;
+                        if (filter === 'completed') return pct >= 1;
+                        if (filter === 'in-progress') return pct > 0 && pct < 1;
+                        if (filter === 'not-started') return pct === 0;
+                        return true;
+                    });
+                }
+
+                // Sort
+                const sort = document.getElementById('sortSelect')?.value || 'recent';
+                filtered.sort((a, b) => {
+                    switch (sort) {
+                        case 'recent': return new Date(b.createdAt) - new Date(a.createdAt);
+                        case 'oldest': return new Date(a.createdAt) - new Date(b.createdAt);
+                        case 'highest': { const pa = a.total > 0 ? a.completed / a.total : 0; const pb = b.total > 0 ? b.completed / b.total : 0; return pb - pa; }
+                        case 'lowest': { const pa = a.total > 0 ? a.completed / a.total : 0; const pb = b.total > 0 ? b.completed / b.total : 0; return pa - pb; }
+                        case 'deadline': {
+                            if (!a.deadline && !b.deadline) return 0;
+                            if (!a.deadline) return 1;
+                            if (!b.deadline) return -1;
+                            return new Date(a.deadline) - new Date(b.deadline);
+                        }
+                        case 'alpha': return a.title.localeCompare(b.title);
+                        default: return 0;
+                    }
+                });
+
+                if (filtered.length === 0) {
+                    container.innerHTML = `
+                        <div class="empty-state">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+                            <h3>No targets found</h3>
+                            <p>${State.targets.length === 0 ? 'No targets yet. Start by creating your first target.' : 'No targets match your current filters.'}</p>
+                            ${State.targets.length === 0 ? '<button class="btn btn-primary" onclick="Targets.openCreateModal()">Create Your First Target</button>' : ''}
+                        </div>
+                    `;
+                    return;
+                }
+
+                container.innerHTML = `<div class="targets-grid">${filtered.map(t => this.renderCard(t)).join('')}</div>`;
+            },
+
+            renderCard(t) {
+                const pct = t.total > 0 ? (t.completed / t.total * 100) : 0;
+                const remaining = t.total - t.completed;
+                const status = pct >= 100 ? 'Completed' : pct > 0 ? 'In Progress' : 'Not Started';
+                const statusColor = pct >= 100 ? 'var(--success)' : pct > 0 ? 'var(--warning)' : 'var(--text-tertiary)';
+                return `
+                    <div class="target-card">
+                        <div class="target-header">
+                            <div class="target-title">${escapeHtml(t.title)}</div>
+                            ${t.category ? `<span class="target-category">${escapeHtml(t.category)}</span>` : ''}
+                        </div>
+                        <div class="target-meta">
+                            <span><strong>${t.completed}</strong> / ${t.total} ${escapeHtml(t.unit || '')}</span>
+                            <span style="color:${statusColor};font-weight:600;">${status}</span>
+                        </div>
+                        <div>
+                            <div class="target-progress-info">
+                                <span>Progress</span>
+                                <span><strong>${pct.toFixed(1)}%</strong></span>
+                            </div>
+                            <div class="progress-bar-container">
+                                <div class="progress-bar-fill ${pct >= 100 ? 'success' : ''}" style="width:${Math.min(pct, 100)}%;"></div>
+                            </div>
+                        </div>
+                        <div class="target-meta">
+                            <span>Remaining: ${remaining} ${escapeHtml(t.unit || '')}</span>
+                            <span>Deadline: ${formatDate(t.deadline)}</span>
+                        </div>
+                        <div class="target-actions">
+                            <div class="quick-update">
+                                <button class="btn btn-ghost btn-sm" onclick="Targets.increment('${t.id}', -1)" title="Decrease">−</button>
+                                <input type="number" value="${t.completed}" min="0" max="${t.total}" onchange="Targets.quickUpdate('${t.id}', this.value)" title="Quick update">
+                                <button class="btn btn-ghost btn-sm" onclick="Targets.increment('${t.id}', 1)" title="Increase">+</button>
+                            </div>
+                            <button class="btn btn-ghost btn-sm" onclick="Targets.showDetails('${t.id}')" title="Details">👁</button>
+                            <button class="btn btn-ghost btn-sm" onclick="Targets.openEditModal('${t.id}')" title="Edit">✏️</button>
+                            <button class="btn btn-ghost btn-sm" onclick="Targets.delete('${t.id}')" title="Delete" style="color:var(--danger);">🗑</button>
+                        </div>
+                    </div>
+                `;
+            }
+        };
+
+        // ---------- Dashboard ----------
+        const Dashboard = {
+            render() {
+                const targets = State.targets;
+                const totalTargets = targets.length;
+                const completedTargets = targets.filter(t => t.total > 0 && t.completed >= t.total).length;
+                const inProgressTargets = targets.filter(t => t.completed > 0 && t.completed < t.total).length;
+                const notStartedTargets = targets.filter(t => t.completed === 0).length;
+
+                const totalQty = targets.reduce((s, t) => s + (t.total || 0), 0);
+                const completedQty = targets.reduce((s, t) => s + (t.completed || 0), 0);
+                const remainingQty = totalQty - completedQty;
+                const overallPct = totalQty > 0 ? (completedQty / totalQty * 100) : 0;
+                const remainingPct = totalQty > 0 ? (remainingQty / totalQty * 100) : 0;
+
+                // Stats cards
+                const statsEl = document.getElementById('dashboardStats');
+                statsEl.innerHTML = `
+                    <div class="stat-card">
+                        <div class="stat-label">Total Targets</div>
+                        <div class="stat-value">${totalTargets}</div>
+                        <div class="stat-sub">${inProgressTargets} in progress · ${notStartedTargets} not started</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Completed Targets</div>
+                        <div class="stat-value" style="color:var(--success);">${completedTargets}</div>
+                        <div class="stat-sub">${totalTargets > 0 ? ((completedTargets / totalTargets) * 100).toFixed(0) : 0}% of all targets</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Overall Progress</div>
+                        <div class="stat-value accent">${overallPct.toFixed(1)}%</div>
+                        <div class="stat-sub">${completedQty} / ${totalQty} total quantity</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Remaining</div>
+                        <div class="stat-value">${remainingQty}</div>
+                        <div class="stat-sub">${remainingPct.toFixed(1)}% remaining</div>
+                    </div>
+                `;
+
+                // Overall progress section
+                const progressEl = document.getElementById('overallProgressSection');
+                if (totalQty === 0 && totalTargets === 0) {
+                    progressEl.innerHTML = `
+                        <div class="empty-state" style="padding:30px;">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/></svg>
+                            <h3>No targets yet</h3>
+                            <p>Start by creating your first target.</p>
+                            <button class="btn btn-primary" onclick="Targets.openCreateModal()">Create Your First Target</button>
+                        </div>
+                    `;
+                } else {
+                    progressEl.innerHTML = `
+                        <div style="display:flex;align-items:center;gap:32px;flex-wrap:wrap;">
+                            <div class="donut-chart">
+                                <svg width="160" height="160" viewBox="0 0 160 160">
+                                    <circle cx="80" cy="80" r="70" fill="none" stroke="var(--surface-secondary)" stroke-width="14"/>
+                                    <circle cx="80" cy="80" r="70" fill="none" stroke="var(--accent)" stroke-width="14"
+                                        stroke-dasharray="${2 * Math.PI * 70}" stroke-dashoffset="${2 * Math.PI * 70 * (1 - overallPct / 100)}"
+                                        stroke-linecap="round" style="transition: stroke-dashoffset 0.6s ease;"/>
+                                </svg>
+                                <div class="donut-center">
+                                    ${overallPct.toFixed(0)}%
+                                    <small>Complete</small>
+                                </div>
+                            </div>
+                            <div style="flex:1;min-width:200px;">
+                                <div style="display:flex;justify-content:space-between;font-size:0.85rem;color:var(--text-secondary);margin-bottom:6px;">
+                                    <span>Completed</span><span><strong>${completedQty}</strong> ${totalQty > 0 ? '(' + overallPct.toFixed(1) + '%)' : ''}</span>
+                                </div>
+                                <div class="progress-bar-container" style="margin-bottom:16px;">
+                                    <div class="progress-bar-fill success" style="width:${overallPct}%;"></div>
+                                </div>
+                                <div style="display:flex;justify-content:space-between;font-size:0.85rem;color:var(--text-secondary);margin-bottom:6px;">
+                                    <span>Remaining</span><span><strong>${remainingQty}</strong> ${totalQty > 0 ? '(' + remainingPct.toFixed(1) + '%)' : ''}</span>
+                                </div>
+                                <div class="progress-bar-container">
+                                    <div class="progress-bar-fill warning" style="width:${remainingPct}%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                // Target progress visualization
+                const vizEl = document.getElementById('targetProgressVisualization');
+                if (targets.length === 0) {
+                    vizEl.innerHTML = `<div class="empty-state" style="padding:20px;"><p style="font-size:0.9rem;">No targets to visualize.</p></div>`;
+                } else {
+                    const sorted = [...targets].sort((a, b) => {
+                        const pa = a.total > 0 ? a.completed / a.total : 0;
+                        const pb = b.total > 0 ? b.completed / b.total : 0;
+                        return pb - pa;
+                    });
+                    vizEl.innerHTML = sorted.map(t => {
+                        const pct = t.total > 0 ? (t.completed / t.total * 100) : 0;
+                        return `
+                            <div style="margin-bottom:14px;">
+                                <div style="display:flex;justify-content:space-between;font-size:0.85rem;margin-bottom:4px;">
+                                    <span style="font-weight:500;">${escapeHtml(t.title)}</span>
+                                    <span style="color:var(--text-secondary);">${t.completed} / ${t.total} ${escapeHtml(t.unit || '')} (${pct.toFixed(1)}%)</span>
+                                </div>
+                                <div class="progress-bar-container">
+                                    <div class="progress-bar-fill ${pct >= 100 ? 'success' : ''}" style="width:${Math.min(pct, 100)}%;"></div>
+                                </div>
+                            </div>
+                        `;
+                    }).join('');
+                }
+
+                this.updateSyncIndicator();
+            },
+
+            updateSyncIndicator() {
+                const dot = document.getElementById('syncDot');
+                const label = document.getElementById('syncLabel');
+                if (!dot || !label) return;
+                if (!navigator.onLine) {
+                    dot.className = 'sync-dot offline';
+                    label.textContent = 'Offline';
+                } else if (State.pendingSync) {
+                    dot.className = 'sync-dot pending';
+                    label.textContent = 'Pending sync';
+                } else if (State.settings.github.enabled && State.settings.github.lastSyncedAt) {
+                    dot.className = 'sync-dot';
+                    label.textContent = 'Synced ' + formatDateTime(State.settings.github.lastSyncedAt);
+                } else {
+                    dot.className = 'sync-dot';
+                    label.textContent = 'Local only';
+                }
+            }
+        };
+
+        // ---------- Analytics ----------
+        const Analytics = {
+            render() {
+                const container = document.getElementById('analyticsContent');
+                const targets = State.targets;
+                if (targets.length === 0) {
+                    container.innerHTML = `
+                        <div class="card">
+                            <div class="empty-state" style="padding:40px;">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+                                <h3>No data yet</h3>
+                                <p>Create targets to see analytics.</p>
+                            </div>
+                        </div>
+                    `;
+                    return;
+                }
+
+                const totalQty = targets.reduce((s, t) => s + t.total, 0);
+                const completedQty = targets.reduce((s, t) => s + t.completed, 0);
+                const remainingQty = totalQty - completedQty;
+                const overallPct = totalQty > 0 ? (completedQty / totalQty * 100) : 0;
+
+                const completedTargets = targets.filter(t => t.total > 0 && t.completed >= t.total);
+                const incompleteTargets = targets.filter(t => t.completed < t.total);
+
+                // Category progress
+                const categories = {};
+                targets.forEach(t => {
+                    const cat = t.category || 'Uncategorized';
+                    if (!categories[cat]) categories[cat] = { total: 0, completed: 0 };
+                    categories[cat].total += t.total;
+                    categories[cat].completed += t.completed;
+                });
+
+                const mostCompleted = [...targets].sort((a, b) => {
+                    const pa = a.total > 0 ? a.completed / a.total : 0;
+                    const pb = b.total > 0 ? b.completed / b.total : 0;
+                    return pb - pa;
+                }).slice(0, 3);
+
+                const leastCompleted = [...targets].sort((a, b) => {
+                    const pa = a.total > 0 ? a.completed / a.total : 0;
+                    const pb = b.total > 0 ? b.completed / b.total : 0;
+                    return pa - pb;
+                }).slice(0, 3);
+
+                container.innerHTML = `
+                    <div class="stats-grid">
+                        <div class="stat-card"><div class="stat-label">Overall Achievement</div><div class="stat-value accent">${overallPct.toFixed(1)}%</div></div>
+                        <div class="stat-card"><div class="stat-label">Total Completed</div><div class="stat-value">${completedQty}</div></div>
+                        <div class="stat-card"><div class="stat-label">Total Remaining</div><div class="stat-value">${remainingQty}</div></div>
+                        <div class="stat-card"><div class="stat-label">Completed Targets</div><div class="stat-value" style="color:var(--success);">${completedTargets.length}</div></div>
+                    </div>
+
+                    <div class="analytics-grid">
+                        <div class="card">
+                            <div class="card-title">Target Completion Distribution</div>
+                            <div style="display:flex;flex-direction:column;gap:10px;">
+                                <div class="bar-chart-item">
+                                    <div class="bar-chart-label"><span>Completed Targets</span><strong>${completedTargets.length}</strong></div>
+                                    <div class="progress-bar-container"><div class="progress-bar-fill success" style="width:${targets.length > 0 ? (completedTargets.length / targets.length * 100) : 0}%;"></div></div>
+                                </div>
+                                <div class="bar-chart-item">
+                                    <div class="bar-chart-label"><span>Incomplete Targets</span><strong>${incompleteTargets.length}</strong></div>
+                                    <div class="progress-bar-container"><div class="progress-bar-fill warning" style="width:${targets.length > 0 ? (incompleteTargets.length / targets.length * 100) : 0}%;"></div></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-title">Category-wise Progress</div>
+                            ${Object.keys(categories).length === 0 ? '<p style="font-size:0.85rem;color:var(--text-tertiary);">No categories assigned.</p>' :
+                            Object.entries(categories).map(([cat, data]) => {
+                                const pct = data.total > 0 ? (data.completed / data.total * 100) : 0;
+                                return `
+                                    <div class="bar-chart-item">
+                                        <div class="bar-chart-label"><span>${escapeHtml(cat)}</span><strong>${pct.toFixed(1)}%</strong></div>
+                                        <div class="progress-bar-container"><div class="progress-bar-fill" style="width:${pct}%;"></div></div>
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+
+                        <div class="card">
+                            <div class="card-title">Most Completed Targets</div>
+                            ${mostCompleted.map(t => {
+                                const pct = t.total > 0 ? (t.completed / t.total * 100) : 0;
+                                return `<div class="bar-chart-item">
+                                    <div class="bar-chart-label"><span>${escapeHtml(t.title)}</span><strong>${pct.toFixed(1)}%</strong></div>
+                                    <div class="progress-bar-container"><div class="progress-bar-fill success" style="width:${pct}%;"></div></div>
+                                </div>`;
+                            }).join('')}
+                        </div>
+
+                        <div class="card">
+                            <div class="card-title">Least Completed Targets</div>
+                            ${leastCompleted.map(t => {
+                                const pct = t.total > 0 ? (t.completed / t.total * 100) : 0;
+                                return `<div class="bar-chart-item">
+                                    <div class="bar-chart-label"><span>${escapeHtml(t.title)}</span><strong>${pct.toFixed(1)}%</strong></div>
+                                    <div class="progress-bar-container"><div class="progress-bar-fill warning" style="width:${pct}%;"></div></div>
+                                </div>`;
+                            }).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+        };
+
+        // ---------- Settings ----------
+        const Settings = {
+            render() {
+                const g = State.settings.github;
+                const section = document.getElementById('githubSettingsSection');
+                section.innerHTML = `
+                    <div class="form-group">
+                        <label>Personal Access Token</label>
+                        <input type="password" id="ghToken" value="${escapeHtml(g.token || '')}" placeholder="ghp_xxxxxxxxxxxx" autocomplete="off">
+                    </div>
+                    <div class="form-group">
+                        <label>GitHub Username</label>
+                        <input type="text" id="ghUsername" value="${escapeHtml(g.username || '')}" placeholder="your-username">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Repository</label>
+                            <input type="text" id="ghRepo" value="${escapeHtml(g.repo || '')}" placeholder="achievement-2026">
+                        </div>
+                        <div class="form-group">
+                            <label>Branch</label>
+                            <input type="text" id="ghBranch" value="${escapeHtml(g.branch || 'main')}" placeholder="main">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Backup File Path</label>
+                        <input type="text" id="ghFilePath" value="${escapeHtml(g.filePath || 'data/achievement-2026.json')}" placeholder="data/achievement-2026.json">
+                    </div>
+                    <label class="checkbox-group" style="margin-bottom:12px;">
+                        <input type="checkbox" id="ghRememberToken" ${g.rememberToken ? 'checked' : ''}>
+                        <span>Remember token in this browser</span>
+                    </label>
+                    <label class="checkbox-group" style="margin-bottom:12px;">
+                        <input type="checkbox" id="ghEnabled" ${g.enabled ? 'checked' : ''}>
+                        <span>Enable GitHub Sync</span>
+                    </label>
+                    <div class="flex gap-2" style="flex-wrap:wrap;margin-top:12px;">
+                        <button class="btn btn-secondary" onclick="GitHub.testConnection()">Test Connection</button>
+                        <button class="btn btn-primary" onclick="GitHub.upload()">Upload to GitHub</button>
+                        <button class="btn btn-secondary" onclick="GitHub.download()">Download from GitHub</button>
+                        <button class="btn btn-primary" onclick="GitHub.syncNow()">Sync Now</button>
+                    </div>
+                    <div style="margin-top:16px;font-size:0.85rem;color:var(--text-secondary);">
+                        <div>Last Synced: <strong>${formatDateTime(g.lastSyncedAt)}</strong></div>
+                        <div style="margin-top:4px;">Sync Status: <strong>${g.enabled ? (navigator.onLine ? 'Ready' : 'Offline') : 'Disabled'}</strong></div>
+                    </div>
+                    <p style="font-size:0.75rem;color:var(--text-tertiary);margin-top:12px;">Security note: A single-file frontend app cannot fully protect a token from someone with browser access. Only remember tokens on trusted devices.</p>
+                `;
+            }
+        };
+
+        // ---------- GitHub Integration ----------
+        const GitHub = {
+            getConfig() {
+                return {
+                    token: document.getElementById('ghToken')?.value?.trim() || State.settings.github.token,
+                    username: document.getElementById('ghUsername')?.value?.trim() || State.settings.github.username,
+                    repo: document.getElementById('ghRepo')?.value?.trim() || State.settings.github.repo,
+                    branch: document.getElementById('ghBranch')?.value?.trim() || State.settings.github.branch,
+                    filePath: document.getElementById('ghFilePath')?.value?.trim() || State.settings.github.filePath,
+                };
+            },
+
+            async saveConfig() {
+                const g = State.settings.github;
+                if (document.getElementById('ghToken')) g.token = document.getElementById('ghToken').value.trim();
+                if (document.getElementById('ghUsername')) g.username = document.getElementById('ghUsername').value.trim();
+                if (document.getElementById('ghRepo')) g.repo = document.getElementById('ghRepo').value.trim();
+                if (document.getElementById('ghBranch')) g.branch = document.getElementById('ghBranch').value.trim();
+                if (document.getElementById('ghFilePath')) g.filePath = document.getElementById('ghFilePath').value.trim();
+                if (document.getElementById('ghRememberToken')) g.rememberToken = document.getElementById('ghRememberToken').checked;
+                if (document.getElementById('ghEnabled')) g.enabled = document.getElementById('ghEnabled').checked;
+                await dbSetSetting('github', JSON.parse(JSON.stringify(g)));
+            },
+
+            headers(token) {
+                return {
+                    'Authorization': `Bearer ${token}`,
+                    'Accept': 'application/vnd.github.v3+json',
+                    'Content-Type': 'application/json',
+                };
+            },
+
+            async testConnection() {
+                await this.saveConfig();
+                const cfg = this.getConfig();
+                if (!cfg.token || !cfg.username || !cfg.repo) {
+                    showToast('Please fill in token, username, and repository.', 'error');
+                    return;
+                }
+                showToast('Testing connection...', 'info');
+                try {
+                    // Test token validity
+                    const userRes = await fetch('https://api.github.com/user', { headers: this.headers(cfg.token) });
+                    if (!userRes.ok) throw new Error('Invalid token or authentication failed.');
+                    // Test repo access
+                    const repoRes = await fetch(`https://api.github.com/repos/${cfg.username}/${cfg.repo}`, { headers: this.headers(cfg.token) });
+                    if (!repoRes.ok) throw new Error('Repository not found or access denied.');
+                    // Test branch
+                    const branchRes = await fetch(`https://api.github.com/repos/${cfg.username}/${cfg.repo}/branches/${cfg.branch}`, { headers: this.headers(cfg.token) });
+                    if (!branchRes.ok) throw new Error('Branch not found.');
+                    showToast('Connection successful! Token, repository, and branch are valid.', 'success');
+                } catch (err) {
+                    showToast('Connection failed: ' + err.message, 'error');
+                }
+            },
+
+            async upload() {
+                await this.saveConfig();
+                const cfg = this.getConfig();
+                if (!cfg.token || !cfg.username || !cfg.repo) {
+                    showToast('Please configure GitHub settings first.', 'error'); return;
+                }
+                if (!navigator.onLine) {
+                    showToast('You are offline. Cannot upload.', 'error'); return;
+                }
+                showToast('Uploading data to GitHub...', 'info');
+                try {
+                    const data = await Data.exportData();
+                    const content = btoa(unescape(encodeURIComponent(JSON.stringify(data, null, 2))));
+                    const fileUrl = `https://api.github.com/repos/${cfg.username}/${cfg.repo}/contents/${cfg.filePath}`;
+                    // Get existing file SHA if any
+                    let sha = null;
+                    const getRes = await fetch(fileUrl + `?ref=${cfg.branch}`, { headers: this.headers(cfg.token) });
+                    if (getRes.ok) {
+                        const existing = await getRes.json();
+                        sha = existing.sha;
+                    }
+                    const body = {
+                        message: `Achievement 2026 backup — ${new Date().toISOString()}`,
+                        content,
+                        branch: cfg.branch,
+                    };
+                    if (sha) body.sha = sha;
+                    const res = await fetch(fileUrl, {
+                        method: 'PUT',
+                        headers: this.headers(cfg.token),
+                        body: JSON.stringify(body),
+                    });
+                    if (!res.ok) {
+                        const errData = await res.json().catch(() => ({}));
+                        throw new Error(errData.message || 'Upload failed.');
+                    }
+                    State.settings.github.lastSyncedAt = new Date().toISOString();
+                    State.settings.github.lastSha = (await res.json()).content?.sha || null;
+                    await dbSetSetting('github', JSON.parse(JSON.stringify(State.settings.github)));
+                    State.pendingSync = false;
+                    showToast('Data uploaded to GitHub successfully.', 'success');
+                    Dashboard.updateSyncIndicator();
+                    Settings.render();
+                } catch (err) {
+                    showToast('Upload failed: ' + err.message, 'error');
+                }
+            },
+
+            async download() {
+                await this.saveConfig();
+                const cfg = this.getConfig();
+                if (!cfg.token || !cfg.username || !cfg.repo) {
+                    showToast('Please configure GitHub settings first.', 'error'); return;
+                }
+                if (!navigator.onLine) {
+                    showToast('You are offline. Cannot download.', 'error'); return;
+                }
+                if (State.targets.length > 0) {
+                    if (!window.confirm('Local data may contain unsynced changes. Downloading will overwrite local targets. Continue?')) return;
+                }
+                showToast('Downloading data from GitHub...', 'info');
+                try {
+                    const fileUrl = `https://api.github.com/repos/${cfg.username}/${cfg.repo}/contents/${cfg.filePath}?ref=${cfg.branch}`;
+                    const res = await fetch(fileUrl, { headers: this.headers(cfg.token) });
+                    if (!res.ok) {
+                        if (res.status === 404) throw new Error('Backup file not found in repository.');
+                        throw new Error('Download failed.');
+                    }
+                    const fileData = await res.json();
+                    const decoded = JSON.parse(decodeURIComponent(escape(atob(fileData.content))));
+                    if (!decoded.targets || !Array.isArray(decoded.targets)) throw new Error('Invalid backup format.');
+                    // Replace local targets
+                    await dbClearTargets();
+                    for (const t of decoded.targets) {
+                        await dbPutTarget(t);
+                    }
+                    State.targets = decoded.targets;
+                    State.settings.github.lastSyncedAt = new Date().toISOString();
+                    State.settings.github.lastSha = fileData.sha;
+                    await dbSetSetting('github', JSON.parse(JSON.stringify(State.settings.github)));
+                    showToast('Data downloaded and restored from GitHub.', 'success');
+                    await Targets.refresh();
+                    Dashboard.updateSyncIndicator();
+                    Settings.render();
+                } catch (err) {
+                    showToast('Download failed: ' + err.message, 'error');
+                }
+            },
+
+            async syncNow() {
+                await this.saveConfig();
+                const cfg = this.getConfig();
+                if (!cfg.token || !cfg.username || !cfg.repo) {
+                    showToast('Please configure GitHub settings first.', 'error'); return;
+                }
+                if (!navigator.onLine) {
+                    showToast('You are offline. Cannot sync.', 'error'); return;
+                }
+                // Simple sync: upload local data
+                await this.upload();
+            },
+
+            updateSyncStatus() { }
+        };
+
+        // ---------- Data Management ----------
+        const Data = {
+            async exportData() {
+                return {
+                    app: { name: 'Achievement 2026', version: '1.0.0' },
+                    settings: {
+                        theme: State.settings.theme,
+                        githubSyncEnabled: State.settings.github.enabled,
+                    },
+                    targets: State.targets,
+                    metadata: {
+                        createdAt: State.targets.length > 0 ? State.targets[0].createdAt : new Date().toISOString(),
+                        updatedAt: new Date().toISOString(),
+                        lastSyncedAt: State.settings.github.lastSyncedAt,
+                    },
+                };
+            },
+
+            exportJSON() {
+                this.exportData().then(data => {
+                    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = `achievement-2026-backup-${new Date().toISOString().slice(0, 10)}.json`;
+                    a.click();
+                    URL.revokeObjectURL(url);
+                    showToast('Data exported successfully.', 'success');
+                });
+            },
+
+            importJSON() {
+                document.getElementById('importFileInput').click();
+            },
+
+            async handleImportFile(event) {
+                const file = event.target.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = async (e) => {
+                    try {
+                        const data = JSON.parse(e.target.result);
+                        if (!data.targets || !Array.isArray(data.targets)) {
+                            throw new Error('Invalid JSON: missing targets array.');
+                        }
+                        if (!window.confirm('This will replace all current targets. Continue?')) return;
+                        await dbClearTargets();
+                        for (const t of data.targets) {
+                            if (t.id && t.title) {
+                                await dbPutTarget(t);
+                            }
+                        }
+                        State.targets = data.targets.filter(t => t.id && t.title);
+                        if (data.settings && data.settings.theme) {
+                            Theme.set(data.settings.theme);
+                        }
+                        showToast('Data imported successfully.', 'success');
+                        await Targets.refresh();
+                        Settings.render();
+                    } catch (err) {
+                        showToast('Import failed: ' + err.message, 'error');
+                    }
+                };
+                reader.readAsText(file);
+                event.target.value = '';
+            },
+
+            downloadBackup() {
+                this.exportJSON();
+            },
+
+            async restoreBackup() {
+                document.getElementById('importFileInput').click();
+            },
+
+            async clearLocal() {
+                if (!window.confirm('This will delete ALL local targets. This action cannot be undone. Continue?')) return;
+                await dbClearTargets();
+                State.targets = [];
+                showToast('Local data cleared.', 'success');
+                await Targets.refresh();
+                Dashboard.updateSyncIndicator();
+            },
+        };
+
+        // ---------- Reset ----------
+        const Reset = {
+            async resetAllTargets() {
+                if (!window.confirm('Delete all target records? Application settings will be kept. Continue?')) return;
+                await dbClearTargets();
+                State.targets = [];
+                showToast('All targets deleted.', 'success');
+                await Targets.refresh();
+            },
+
+            async resetApplication() {
+                if (!window.confirm('Reset entire application? This will delete all targets, reset preferences, and re-run setup wizard. Continue?')) return;
+                await dbClearTargets();
+                await dbClearAllSettings();
+                State.targets = [];
+                State.settings = {
+                    theme: 'light',
+                    setupComplete: false,
+                    github: {
+                        token: '', username: '', repo: '', branch: 'main',
+                        filePath: 'data/achievement-2026.json',
+                        rememberToken: false, enabled: false, autoSync: false,
+                        lastSyncedAt: null, lastSha: null,
+                    }
+                };
+                document.body.classList.remove('dark');
+                showToast('Application reset. Reloading...', 'info');
+                setTimeout(() => location.reload(), 1200);
+            },
+
+            async clearLocalStorage() {
+                if (!window.confirm('Clear ALL local storage? This includes targets and settings. This cannot be undone. Continue?')) return;
+                await dbClearTargets();
+                await dbClearAllSettings();
+                showToast('Local storage cleared. Reloading...', 'info');
+                setTimeout(() => location.reload(), 1200);
+            },
+        };
+
+        // ---------- Wizard ----------
+        const Wizard = {
+            currentStep: 0,
+            totalSteps: 5,
+            selectedTheme: 'light',
+
+            init() {
+                this.showStep(0);
+                this.selectedTheme = 'light';
+                document.getElementById('wizardLightBtn').style.border = '2px solid var(--accent)';
+                document.getElementById('wizardDarkBtn').style.border = '1px solid var(--border)';
+            },
+
+            showStep(index) {
+                this.currentStep = index;
+                document.querySelectorAll('.wizard-step').forEach((el, i) => {
+                    el.classList.toggle('active', i === index);
+                });
+                document.querySelectorAll('.wizard-progress-dot').forEach((el, i) => {
+                    el.classList.toggle('active', i <= index);
+                });
+            },
+
+            next() {
+                if (this.currentStep < this.totalSteps - 1) {
+                    this.showStep(this.currentStep + 1);
+                }
+            },
+
+            prev() {
+                if (this.currentStep > 0) {
+                    this.showStep(this.currentStep - 1);
+                }
+            },
+
+            setTheme(theme) {
+                this.selectedTheme = theme;
+                Theme.set(theme);
+                document.getElementById('wizardLightBtn').style.border = theme === 'light' ? '2px solid var(--accent)' : '1px solid var(--border)';
+                document.getElementById('wizardDarkBtn').style.border = theme === 'dark' ? '2px solid var(--accent)' : '1px solid var(--border)';
+            },
+
+            async skipGitHub() {
+                State.settings.github.enabled = false;
+                State.settings.github.token = '';
+                State.settings.github.username = '';
+                State.settings.github.repo = '';
+                await dbSetSetting('github', JSON.parse(JSON.stringify(State.settings.github)));
+                this.showStep(3);
+            },
+
+            async finish() {
+                // Save GitHub config from wizard if provided
+                const token = document.getElementById('wizardToken')?.value?.trim() || '';
+                const username = document.getElementById('wizardUsername')?.value?.trim() || '';
+                const repo = document.getElementById('wizardRepo')?.value?.trim() || '';
+                const branch = document.getElementById('wizardBranch')?.value?.trim() || 'main';
+                const filePath = document.getElementById('wizardFilePath')?.value?.trim() || 'data/achievement-2026.json';
+                const remember = document.getElementById('wizardRememberToken')?.checked || false;
+
+                if (token && username && repo) {
+                    State.settings.github.token = token;
+                    State.settings.github.username = username;
+                    State.settings.github.repo = repo;
+                    State.settings.github.branch = branch;
+                    State.settings.github.filePath = filePath;
+                    State.settings.github.rememberToken = remember;
+                    State.settings.github.enabled = true;
+                    if (remember) {
+                        await dbSetSetting('github', JSON.parse(JSON.stringify(State.settings.github)));
+                    }
+                }
+
+                // Save theme
+                State.settings.theme = this.selectedTheme;
+                await dbSetSetting('theme', this.selectedTheme);
+                State.settings.setupComplete = true;
+                await dbSetSetting('setupComplete', true);
+
+                document.getElementById('wizardOverlay').classList.add('hidden');
+                showToast('Setup complete! Welcome to Achievement 2026.', 'success');
+                Dashboard.render();
+            }
+        };
+
+        // ---------- Sync Status Helper ----------
+        function updateSyncStatus() {
+            Dashboard.updateSyncIndicator();
+        }
+
+        // ---------- App Initialization ----------
+        async function initApp() {
+            try {
+                // Open DB
+                await openDB();
+
+                // Load settings
+                const savedTheme = await dbGetSetting('theme');
+                if (savedTheme) {
+                    State.settings.theme = savedTheme;
+                }
+                const savedGithub = await dbGetSetting('github');
+                if (savedGithub) {
+                    State.settings.github = { ...State.settings.github, ...savedGithub };
+                }
+                const setupComplete = await dbGetSetting('setupComplete');
+                State.settings.setupComplete = !!setupComplete;
+
+                // Load targets
+                State.targets = await dbGetAllTargets();
+
+                // Apply theme
+                Theme.init();
+
+                // Setup navigation
+                Navigation.init();
+
+                // Show or hide wizard
+                if (!State.settings.setupComplete) {
+                    document.getElementById('wizardOverlay').classList.remove('hidden');
+                    Wizard.init();
+                }
+
+                // Render
+                Dashboard.render();
+                Targets.renderList();
+                Analytics.render();
+                Settings.render();
+
+                // If setup complete, hide wizard
+                if (State.settings.setupComplete) {
+                    document.getElementById('wizardOverlay').classList.add('hidden');
+                }
+
+                // Event listeners
+                window.addEventListener('online', () => {
+                    showToast('Connection restored.', 'info');
+                    updateSyncStatus();
+                });
+                window.addEventListener('offline', () => {
+                    showToast('You are offline. Changes will be saved locally.', 'warning');
+                    updateSyncStatus();
+                });
+
+                document.getElementById('importFileInput').addEventListener('change', (e) => Data.handleImportFile(e));
+
+                // Modal close on overlay click
+                document.getElementById('targetModal').addEventListener('click', (e) => {
+                    if (e.target === e.currentTarget) Targets.closeModal();
+                });
+                document.getElementById('detailsModal').addEventListener('click', (e) => {
+                    if (e.target === e.currentTarget) Targets.closeDetailsModal();
+                });
+
+                // Keyboard shortcuts
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape') {
+                        Targets.closeModal();
+                        Targets.closeDetailsModal();
+                    }
+                });
+
+                console.log('Achievement 2026 initialized. Targets:', State.targets.length);
+            } catch (err) {
+                console.error('Initialization error:', err);
+                showToast('Failed to initialize application. Please refresh.', 'error');
+            }
+        }
+
+        // Start
+        document.addEventListener('DOMContentLoaded', initApp);
+
+        // Expose functions to global scope for inline handlers
+        window.Targets = Targets;
+        window.Dashboard = Dashboard;
+        window.Analytics = Analytics;
+        window.Settings = Settings;
+        window.GitHub = GitHub;
+        window.Data = Data;
+        window.Reset = Reset;
+        window.Wizard = Wizard;
+        window.Theme = Theme;
+        window.Navigation = Navigation;
+        window.updateSyncStatus = updateSyncStatus;
+        window.showToast = showToast;
+        window.formatDate = formatDate;
+        window.formatDateTime = formatDateTime;
+        window.escapeHtml = escapeHtml;
+    </script>
+</body>
+</html>
