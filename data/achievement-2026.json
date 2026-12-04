@@ -15,11 +15,11 @@
       "category": "Video",
       "unit": "Units",
       "total": 365,
-      "completed": 63,
+      "completed": 64,
       "startDate": "2026-12-02",
       "deadline": "2026-12-31",
       "createdAt": "2026-12-02T12:46:09.964Z",
-      "updatedAt": "2026-12-02T23:14:54.283Z"
+      "updatedAt": "2026-12-04T00:07:43.293Z"
     },
     {
       "id": "t_mx64ee4r_qad835190",
@@ -89,7 +89,7 @@
   ],
   "metadata": {
     "createdAt": "2026-12-02T12:46:09.964Z",
-    "updatedAt": "2026-12-03T21:51:02.534Z",
-    "lastSyncedAt": "2026-12-02T23:23:05.911Z"
+    "updatedAt": "2026-12-04T00:07:50.891Z",
+    "lastSyncedAt": "2026-12-03T21:51:05.477Z"
   }
 }
